@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Mode Online Chess</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+</head>
+<body>
+
+  <h1>♟️ Multi-Mode Online Chess</h1>
+
+  <div class="layout">
+    <div class="board-wrap">
+      <div class="player-bar">
+        <div><strong id="topName">Black</strong> <span class="badge" id="topMeta">57 pts (16 pcs)</span></div>
+        <div class="clock" id="topClock">03:00</div>
+      </div>
+
+      <div id="board"></div>
+
+      <div class="player-bar">
+        <div><strong id="bottomName">White</strong> <span class="badge" id="bottomMeta">57 pts (16 pcs)</span></div>
+        <div class="clock active" id="bottomClock">03:00</div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div>
+        <label for="modeSelect">Game Mode</label>
+        <select id="modeSelect">
+          <option value="giveaway_timer">1. Forced Capture + Lowest Points Wins (Timer)</option>
+          <option value="totally_normal">2. Totally Normal Chess (Chaos Rules Every 3 Turns)</option>
+          <option value="classic">3. Classic Chess</option>
+          <option value="koth">4. King of the Hill</option>
+          <option value="threecheck">5. Three-Check</option>
+          <option value="atomic">6. Atomic Chess</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div style="flex:1">
+          <label for="timeSelect">Match Timer (Minutes)</label>
+          <select id="timeSelect">
+            <option value="60">1 Min</option>
+            <option value="180" selected>3 Min</option>
+            <option value="300">5 Min</option>
+          </select>
+        </div>
+        <div style="flex:1; display:flex; align-items:flex-end;">
+          <button id="newGameBtn">Start Local Game</button>
+        </div>
+      </div>
+
+      <div class="status-box" id="statusBox">
+        White to move. Select a mode and start playing!
+      </div>
+
+      <div id="chaosPanel" style="display:none;">
+        <label>Active "Totally Normal" Rules</label>
+        <div class="rules-list" id="chaosRulesList"></div>
+      </div>
+
+      <hr style="border-color:#333; width:100%; margin:2px 0;">
+
+      <div>
+        <label>Online Multiplayer (Share Room ID with a Friend)</label>
+        <div class="row" style="margin-bottom:6px;">
+          <input id="myPeerId" readonly placeholder="Generating Room ID..." />
+          <button class="secondary" style="width:auto;" onclick="copyId()">Copy</button>
+        </div>
+        <div class="row">
+          <input id="joinPeerId" placeholder="Enter Friend's Room ID" />
+          <button style="width:auto;" onclick="connectToPeer()">Join</button>
+        </div>
+        <div id="netStatus" style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Offline / Local Mode</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load scripts in dependency order -->
+  <script src="pieces.js"></script>
+  <script src="network.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
